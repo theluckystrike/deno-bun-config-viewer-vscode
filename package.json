@@ -1,0 +1,286 @@
+{
+  "name": "zovo-deno-bun-config-viewer",
+  "displayName": "Deno & Bun Config Viewer",
+  "description": "Inspect deno.json, deno.jsonc, jsr.json and bunfig.toml offline: tasks, import maps, JSR exports, lint/fmt rules and token hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/deno-bun-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/deno-bun-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/deno-bun-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "deno",
+    "bun",
+    "jsr",
+    "deno.json",
+    "bunfig.toml",
+    "jsr.json",
+    "import-map",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-denobun.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-denobun.viewer",
+        "displayName": "Deno & Bun Config Viewer",
+        "selector": [
+          { "filenamePattern": "deno.json" },
+          { "filenamePattern": "deno.jsonc" },
+          { "filenamePattern": "jsr.json" },
+          { "filenamePattern": "jsr.jsonc" },
+          { "filenamePattern": "bunfig.toml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDenobun.openWith",
+        "title": "Open in Deno & Bun Config Viewer",
+        "category": "Deno & Bun Config Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoDenobun.openSample",
+        "title": "Open the Sample deno.json",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.openWalkthrough",
+        "title": "Get Started",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.auditDenoBun",
+        "title": "Audit Deno & Bun configs (Pro, 1 free try)",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.diffDenoBunConfigs",
+        "title": "Compare two Deno/Bun configs (Pro, 1 free try)",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.exportDenoBunInventory",
+        "title": "Export Deno/Bun inventory (Pro, 1 free try)",
+        "category": "Deno & Bun Config Viewer"
+      },
+      {
+        "command": "zovoDenobun.zovoPro.auditDenoBun",
+        "title": "Zovo Pro: Audit Deno & Bun configs"
+      },
+      {
+        "command": "zovoDenobun.zovoPro.diffDenoBunConfigs",
+        "title": "Zovo Pro: Compare two Deno/Bun configs"
+      },
+      {
+        "command": "zovoDenobun.zovoPro.exportDenoBunInventory",
+        "title": "Zovo Pro: Export Deno/Bun inventory"
+      },
+      {
+        "command": "zovoDenobun.zovoTitle.auditDenoBun",
+        "title": "Zovo Pro: Audit Deno & Bun configs"
+      },
+      {
+        "command": "zovoDenobun.zovoTitle.diffDenoBunConfigs",
+        "title": "Zovo Pro: Compare two Deno/Bun configs"
+      },
+      {
+        "command": "zovoDenobun.zovoTitle.exportDenoBunInventory",
+        "title": "Zovo Pro: Export Deno/Bun inventory"
+      },
+      {
+        "command": "zovoDenobun.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDenobun.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDenobun.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDenobun.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDenobun.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDenobun.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDenobun.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDenobun.zovoTitle.auditDenoBun",
+          "when": "activeCustomEditorId == 'zovo-denobun.viewer' && config.zovoDenobun.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDenobun.zovoTitle.diffDenoBunConfigs",
+          "when": "activeCustomEditorId == 'zovo-denobun.viewer' && config.zovoDenobun.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDenobun.zovoTitle.exportDenoBunInventory",
+          "when": "activeCustomEditorId == 'zovo-denobun.viewer' && config.zovoDenobun.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDenobun.openWith",
+          "when": "resourceFilename =~ /^(deno\\.jsonc?|jsr\\.jsonc?|bunfig\\.toml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDenobun.zovoPro.auditDenoBun",
+          "when": "resourceFilename =~ /^(deno\\.jsonc?|jsr\\.jsonc?|bunfig\\.toml)$/i && !explorerResourceIsFolder && config.zovoDenobun.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDenobun.zovoPro.diffDenoBunConfigs",
+          "when": "resourceFilename =~ /^(deno\\.jsonc?|jsr\\.jsonc?|bunfig\\.toml)$/i && !explorerResourceIsFolder && config.zovoDenobun.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDenobun.zovoPro.exportDenoBunInventory",
+          "when": "resourceFilename =~ /^(deno\\.jsonc?|jsr\\.jsonc?|bunfig\\.toml)$/i && !explorerResourceIsFolder && config.zovoDenobun.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoDenobun.auditDenoBun", "when": "config.zovoDenobun.showProTools" },
+        { "command": "zovoDenobun.diffDenoBunConfigs", "when": "config.zovoDenobun.showProTools" },
+        { "command": "zovoDenobun.exportDenoBunInventory", "when": "config.zovoDenobun.showProTools" },
+        { "command": "zovoDenobun.zovoPro.auditDenoBun", "when": "false" },
+        { "command": "zovoDenobun.zovoPro.diffDenoBunConfigs", "when": "false" },
+        { "command": "zovoDenobun.zovoPro.exportDenoBunInventory", "when": "false" },
+        { "command": "zovoDenobun.zovoTitle.auditDenoBun", "when": "false" },
+        { "command": "zovoDenobun.zovoTitle.diffDenoBunConfigs", "when": "false" },
+        { "command": "zovoDenobun.zovoTitle.exportDenoBunInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Deno & Bun Config Viewer",
+      "properties": {
+        "zovoDenobun.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Deno, JSR and Bun config files up to this size open in Deno & Bun Config Viewer."
+        },
+        "zovoDenobun.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed tasks, import-map entries, JSR exports and bunfig settings shown on one page."
+        },
+        "zovoDenobun.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDenobun.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Deno or Bun config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDenobun.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.denobunview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDenobun.start",
+        "title": "Get started with Deno & Bun Config Viewer",
+        "description": "Inspect deno.json, deno.jsonc, jsr.json and bunfig.toml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Deno, JSR or Bun config file",
+            "description": "Click any deno.json, deno.jsonc, jsr.json or bunfig.toml file in the Explorer, or run Open in Deno & Bun Config Viewer.\n[Open the sample deno.json](command:zovoDenobun.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A deno.json file open in the viewer showing tasks, import maps, compiler rules and hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDenobun.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

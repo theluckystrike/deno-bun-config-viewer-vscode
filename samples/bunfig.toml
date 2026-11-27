@@ -1,0 +1,15 @@
+preload = ["./scripts/preload.ts"]
+smol = true
+telemetry = false
+
+[install]
+registry = "https://registry.npmjs.org"
+frozenLockfile = true
+exact = true
+
+[install.scopes]
+"@acme" = { url = "https://npm.pkg.github.com", token = "$GITHUB_TOKEN" }
+
+[test]
+coverage = true
+timeout = 10000
