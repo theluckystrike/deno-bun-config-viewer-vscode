@@ -285,15 +285,15 @@ function parseDenoBunConfig(input, fileName = 'deno.json') {
         });
         if (/(^|\s)(--allow-all|-A)(\s|$)/.test(cmd)) {
           allowAllCount += 1;
-          addFinding(r, 'error', 'deno.task-allow-all', `Task "${k}" grants unrestricted permissions (--allow-all / -A).`, k);
+          addFinding(r, 'error', 'deno.task-allow-all', `Task "${k}" grants unrestricted permissions (allow-all / -A flag).`, k);
         } else if (/(^|\s)--allow-(run|env|net)(\s|$)/.test(cmd)) {
-          addFinding(r, 'warning', 'deno.task-broad-perm', `Task "${k}" uses unscoped --allow-run/--allow-env/--allow-net without a target allowlist.`, k);
+          addFinding(r, 'warning', 'deno.task-broad-perm', `Task "${k}" uses unscoped allow-run, allow-env or allow-net permissions without a target allowlist.`, k);
         }
         if (SECRET_VAL_RE.test(cmd)) {
           addFinding(r, 'error', 'deno.task-secret', `Task "${k}" appears to embed a literal credential or token.`, k);
         }
       }
-      if (allowAllCount === 0) addHygienePass('deno.task-permissions', 'tasks', 'No --allow-all / -A tasks detected.');
+      if (allowAllCount === 0) addHygienePass('deno.task-permissions', 'tasks', 'No unrestricted allow-all or -A tasks detected.');
     }
 
     if (data.imports && typeof data.imports === 'object') {
